@@ -1,273 +1,255 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; -webkit-text-stroke: #000000}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 15.0px Times; color: #0c0c0c; -webkit-text-stroke: #0c0c0c; min-height: 18.0px}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 15.0px Times; color: #0c0c0c; -webkit-text-stroke: #0c0c0c; background-color: #ffffff; min-height: 18.0px}
-    span.s1 {font-kerning: none}
-  </style>
+<meta charset="utf-8">
+<title>X Sports</title>
+<meta name="claude:search" content="X Sports is a prototype app for Texas high school sports with a bold black and white athletic look. Browse a home feed with live games, your followed teams and top stories, a scores tab grouped by league, livestreams, team following and district standings. Uses sample data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e4e4e4;--card:#f5f5f5;--acc:#fa5400;--on:#fff;--inv:#111;--invink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--ink:#fff;--mute:#9b9b9b;--line:#2a2a2a;--card:#161616;--acc:#d7ff1e;--on:#000;--inv:#fff;--invink:#000}}
+:root[data-theme="dark"]{--bg:#000;--ink:#fff;--mute:#9b9b9b;--line:#2a2a2a;--card:#161616;--acc:#d7ff1e;--on:#000;--inv:#fff;--invink:#000}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.35 Barlow,system-ui,sans-serif}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:84px}
+.an{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.2px}
+button{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo{font-size:30px;line-height:1}.logo i{font-style:normal;color:var(--acc);-webkit-text-stroke:0}
+.ib{background:none;border:0;padding:6px;cursor:pointer}.ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+h2{font-size:26px;line-height:1;margin:26px 16px 12px}
+.hero{position:relative;margin:4px 16px 0;height:380px;border-radius:6px;overflow:hidden;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.05) 46px 92px),linear-gradient(160deg,#1c1c1c 30%,#fa5400 140%)}
+.hero>*{position:relative}.hero h1{font-size:50px;line-height:.95;margin:8px 0 14px}
+.tag{display:inline-block;align-self:flex-start;background:var(--acc);color:var(--on);font:700 12px Barlow;padding:3px 8px;border-radius:3px}
+.pill{border:0;border-radius:999px;background:#fff;color:#000;font-weight:700;padding:11px 22px;cursor:pointer;align-self:flex-start}
+.hs{display:flex;gap:10px;overflow-x:auto;padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hs>*{scroll-snap-align:start;flex:none}
+.lc{width:210px;background:var(--card);border-radius:6px;padding:12px;border:0;text-align:left;cursor:pointer}
+.live{color:var(--acc);font-weight:700;font-size:12px}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:5px}
+.tr{display:flex;align-items:center;gap:8px;padding:4px 0}
+.dot{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font:400 10px Anton;letter-spacing:.3px}
+.tr .n{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .s{font:400 24px Anton;min-width:24px;text-align:right}
+.lost .n,.lost .s{color:var(--mute)}
+.fav{width:76px;text-align:center;background:none;border:0;cursor:pointer;font-size:12px;font-weight:600}
+.fav .dot{width:62px;height:62px;font-size:18px;margin:0 auto 6px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--line)}
+.fav small{display:block;color:var(--mute);font-weight:500}
+.story{display:flex;gap:14px;padding:14px 16px;border-top:1px solid var(--line)}
+.story i{flex:none;width:110px;height:82px;border-radius:4px}
+.story h4{font:400 20px/1.05 Anton;text-transform:uppercase;margin:0 0 6px}.story small{color:var(--mute)}
+.seg{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}
+.chip{flex:none;border:0;background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--inv);color:var(--invink)}
+.day{flex:none;min-width:50px;text-align:center;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font-weight:700;font-size:13px;padding:2px 0 6px;cursor:pointer}
+.day b{display:block;font:400 22px Anton;color:var(--ink)}.day[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.lg{display:flex;justify-content:space-between;background:var(--card);padding:8px 16px;font-weight:700;font-size:13px;margin-top:10px}
+.lg span:last-child{color:var(--mute);font-weight:500}
+.gr{display:flex;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 16px;text-align:left;cursor:pointer}
+.gr .st{width:58px;flex:none;font-weight:700;font-size:13px;color:var(--mute);align-self:center}
+.gr .tt{flex:1;min-width:0}
+.tab-st{margin:0 16px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--mute)}td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}
+.vid{position:relative;margin:0 16px 14px;aspect-ratio:16/9;border-radius:6px;background:#111;color:#fff;overflow:hidden;border:0;display:block;width:calc(100% - 32px);text-align:left;cursor:pointer;padding:14px}
+.vid:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--c),#000 85%)}
+.vid>*{position:relative}.vid .tt2{position:absolute;left:14px;bottom:12px;right:14px;font:400 22px/1 Anton;text-transform:uppercase}
+.play{position:absolute!important;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.play:after{content:"";border-left:12px solid #000;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.fbtn{border:2px solid var(--ink);background:none;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
+.fbtn[aria-pressed=true]{background:var(--inv);color:var(--invink)}
+.trow{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line)}.trow .n{flex:1;font-weight:700}.trow small{display:block;color:var(--mute);font-weight:500}
+.empty{text-align:center;color:var(--mute);padding:40px 16px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav div{display:flex;max-width:520px;margin:0 auto}
+nav button{flex:1;background:none;border:0;color:var(--mute);padding:9px 0 8px;font-size:11px;font-weight:700;cursor:pointer}
+nav svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:currentColor}nav button[aria-current=page]{color:var(--ink)}nav button.mid{flex:1.25}nav button.mid span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--on);margin:-40px auto 3px;box-shadow:0 0 0 5px var(--bg)}nav button.mid svg{width:30px;height:30px;margin:0}nav button.mid{color:var(--ink)}
+.sheet{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}.sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:14px 14px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(36px);opacity:.5}}@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+.big{display:flex;align-items:center;padding:14px 0 18px}.big .t{flex:1;text-align:center;font-weight:700}.big .t .dot{width:44px;height:44px;font-size:14px;margin:0 auto 6px}.big .s{font:400 64px/1 Anton;margin-top:4px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:14px;margin-top:12px;background:var(--inv);color:var(--invink);font-weight:700;font-size:16px;cursor:pointer}.btn.alt{background:none;border:2px solid var(--line);color:var(--ink)}
+input{width:100%;border:0;border-radius:999px;background:var(--card);color:var(--ink);padding:13px 18px;font:inherit;margin-bottom:8px}
+.wt{display:flex;gap:22px;margin:18px 16px 12px;align-items:flex-end}.wtb{background:none;border:0;padding:0 0 4px;font:400 26px/1 Anton;text-transform:uppercase;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer}.wtb[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.reels{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:5;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;background:#000}
+.wt.ov{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:0;right:0;max-width:520px;margin:0 auto;justify-content:center;z-index:7}.ov .wtb{color:rgba(255,255,255,.7);text-shadow:0 1px 6px rgba(0,0,0,.6)}.ov .wtb[aria-pressed=true]{color:#fff;border-color:#fff}
+.clip{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;color:#fff;overflow:hidden;cursor:pointer}
+.clip:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 40px,rgba(255,255,255,.06) 40px 80px),linear-gradient(170deg,var(--c) 0%,#000 95%)}
+.clip:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.clip>*{position:absolute;z-index:1}
+.cbig{left:0;right:0;top:30%;text-align:center;font-size:64px;line-height:1;padding:0 16px}
+.pp{left:50%;top:62%;margin:-32px 0 0 -32px;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.9);opacity:0;display:grid;place-items:center}.pp:after{content:"";border-left:18px solid #000;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}.clip.paused .pp{opacity:1}
+.acts{right:10px;bottom:calc(160px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
+.ab{background:none;border:0;color:#fff;text-align:center;font-weight:700;font-size:12px;cursor:pointer}.ab svg{display:block;width:32px;height:32px;margin:0 auto 2px;fill:none;stroke:#fff;stroke-width:2}.ab[aria-pressed=true] svg{fill:var(--acc);stroke:var(--acc)}
+.info{left:14px;right:76px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}.inr{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:700}.info p{margin:0;font-size:15px}
+.fl{border:1.5px solid #fff;background:none;color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px;cursor:pointer}.fl[aria-pressed=true]{background:#fff;color:#000}
+.note{color:var(--mute);font-size:13px;margin:0 0 12px}
+.err{background:#c4122f;color:#fff;border-radius:6px;padding:8px 12px;margin-bottom:10px;font-weight:600}.err:empty{display:none}
+.two{display:flex;gap:10px;margin-bottom:10px}.two>*{flex:1;min-width:0}
+label{display:block;font-size:12px;font-weight:700;color:var(--mute)}label input{margin:4px 0 0}
+select{width:100%;border:0;border-radius:999px;background:var(--card);color:var(--ink);padding:13px 14px;font:inherit;margin-top:4px}
+.qi{border-top:1px solid var(--line);padding:12px 0}.qi .two{margin:8px 0 0}
+.bd{display:inline-block;font:700 11px Barlow;padding:2px 7px;border-radius:3px;background:var(--card);color:var(--mute);margin-left:6px}.bd.ok{background:var(--acc);color:var(--on);margin:0 0 8px}.bd.rv{background:#c4122f;color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3b8bff;outline-offset:2px}
+h3.an{font-size:20px;margin:18px 0 8px}
+</style>
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta charset="utf-8"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;title&gt;X Sports&lt;/title&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta name="claude:search" content="X Sports is a prototype app for Texas high school sports with a bold black and white athletic look. Browse a home feed with live games, your followed teams and top stories, a scores tab grouped by league, livestreams, team following and district standings. Uses sample data."&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;style&gt;</span></p>
-<p class="p1"><span class="s1">:root{--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e4e4e4;--card:#f5f5f5;--acc:#fa5400;--on:#fff;--inv:#111;--invink:#fff;</span></p>
-<p class="p1"><span class="s1">box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}</span></p>
-<p class="p1"><span class="s1">@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--ink:#fff;--mute:#9b9b9b;--line:#2a2a2a;--card:#161616;--acc:#d7ff1e;--on:#000;--inv:#fff;--invink:#000}}</span></p>
-<p class="p1"><span class="s1">:root[data-theme="dark"]{--bg:#000;--ink:#fff;--mute:#9b9b9b;--line:#2a2a2a;--card:#161616;--acc:#d7ff1e;--on:#000;--inv:#fff;--invink:#000}</span></p>
-<p class="p1"><span class="s1">*{box-sizing:border-box}html,body{margin:0}</span></p>
-<p class="p1"><span class="s1">body{background:var(--bg);color:var(--ink);font:500 15px/1.35 Barlow,system-ui,sans-serif}</span></p>
-<p class="p1"><span class="s1">.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:84px}</span></p>
-<p class="p1"><span class="s1">.an{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.2px}</span></p>
-<p class="p1"><span class="s1">button{font:inherit;color:inherit}</span></p>
-<p class="p1"><span class="s1">header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:10px 16px}</span></p>
-<p class="p1"><span class="s1">.logo{font-size:30px;line-height:1}.logo i{font-style:normal;color:var(--acc);-webkit-text-stroke:0}</span></p>
-<p class="p1"><span class="s1">.ib{background:none;border:0;padding:6px;cursor:pointer}.ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}</span></p>
-<p class="p1"><span class="s1">h2{font-size:26px;line-height:1;margin:26px 16px 12px}</span></p>
-<p class="p1"><span class="s1">.hero{position:relative;margin:4px 16px 0;height:380px;border-radius:6px;overflow:hidden;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:20px}</span></p>
-<p class="p1"><span class="s1">.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.05) 46px 92px),linear-gradient(160deg,#1c1c1c 30%,#fa5400 140%)}</span></p>
-<p class="p1"><span class="s1">.hero&gt;*{position:relative}.hero h1{font-size:50px;line-height:.95;margin:8px 0 14px}</span></p>
-<p class="p1"><span class="s1">.tag{display:inline-block;align-self:flex-start;background:var(--acc);color:var(--on);font:700 12px Barlow;padding:3px 8px;border-radius:3px}</span></p>
-<p class="p1"><span class="s1">.pill{border:0;border-radius:999px;background:#fff;color:#000;font-weight:700;padding:11px 22px;cursor:pointer;align-self:flex-start}</span></p>
-<p class="p1"><span class="s1">.hs{display:flex;gap:10px;overflow-x:auto;padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none}</span></p>
-<p class="p1"><span class="s1">.hs&gt;*{scroll-snap-align:start;flex:none}</span></p>
-<p class="p1"><span class="s1">.lc{width:210px;background:var(--card);border-radius:6px;padding:12px;border:0;text-align:left;cursor:pointer}</span></p>
-<p class="p1"><span class="s1">.live{color:var(--acc);font-weight:700;font-size:12px}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:5px}</span></p>
-<p class="p1"><span class="s1">.tr{display:flex;align-items:center;gap:8px;padding:4px 0}</span></p>
-<p class="p1"><span class="s1">.dot{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font:400 10px Anton;letter-spacing:.3px}</span></p>
-<p class="p1"><span class="s1">.tr .n{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</span></p>
-<p class="p1"><span class="s1">.tr .s{font:400 24px Anton;min-width:24px;text-align:right}</span></p>
-<p class="p1"><span class="s1">.lost .n,.lost .s{color:var(--mute)}</span></p>
-<p class="p1"><span class="s1">.fav{width:76px;text-align:center;background:none;border:0;cursor:pointer;font-size:12px;font-weight:600}</span></p>
-<p class="p1"><span class="s1">.fav .dot{width:62px;height:62px;font-size:18px;margin:0 auto 6px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--line)}</span></p>
-<p class="p1"><span class="s1">.fav small{display:block;color:var(--mute);font-weight:500}</span></p>
-<p class="p1"><span class="s1">.story{display:flex;gap:14px;padding:14px 16px;border-top:1px solid var(--line)}</span></p>
-<p class="p1"><span class="s1">.story i{flex:none;width:110px;height:82px;border-radius:4px}</span></p>
-<p class="p1"><span class="s1">.story h4{font:400 20px/1.05 Anton;text-transform:uppercase;margin:0 0 6px}.story small{color:var(--mute)}</span></p>
-<p class="p1"><span class="s1">.seg{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}</span></p>
-<p class="p1"><span class="s1">.chip{flex:none;border:0;background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}</span></p>
-<p class="p1"><span class="s1">.chip[aria-pressed=true]{background:var(--inv);color:var(--invink)}</span></p>
-<p class="p1"><span class="s1">.day{flex:none;min-width:50px;text-align:center;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font-weight:700;font-size:13px;padding:2px 0 6px;cursor:pointer}</span></p>
-<p class="p1"><span class="s1">.day b{display:block;font:400 22px Anton;color:var(--ink)}.day[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}</span></p>
-<p class="p1"><span class="s1">.lg{display:flex;justify-content:space-between;background:var(--card);padding:8px 16px;font-weight:700;font-size:13px;margin-top:10px}</span></p>
-<p class="p1"><span class="s1">.lg span:last-child{color:var(--mute);font-weight:500}</span></p>
-<p class="p1"><span class="s1">.gr{display:flex;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 16px;text-align:left;cursor:pointer}</span></p>
-<p class="p1"><span class="s1">.gr .st{width:58px;flex:none;font-weight:700;font-size:13px;color:var(--mute);align-self:center}</span></p>
-<p class="p1"><span class="s1">.gr .tt{flex:1;min-width:0}</span></p>
-<p class="p1"><span class="s1">.tab-st{margin:0 16px}</span></p>
-<p class="p1"><span class="s1">table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}</span></p>
-<p class="p1"><span class="s1">th{font-size:12px;color:var(--mute)}td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}</span></p>
-<p class="p1"><span class="s1">.vid{position:relative;margin:0 16px 14px;aspect-ratio:16/9;border-radius:6px;background:#111;color:#fff;overflow:hidden;border:0;display:block;width:calc(100% - 32px);text-align:left;cursor:pointer;padding:14px}</span></p>
-<p class="p1"><span class="s1">.vid:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--c),#000 85%)}</span></p>
-<p class="p1"><span class="s1">.vid&gt;*{position:relative}.vid .tt2{position:absolute;left:14px;bottom:12px;right:14px;font:400 22px/1 Anton;text-transform:uppercase}</span></p>
-<p class="p1"><span class="s1">.play{position:absolute!important;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}</span></p>
-<p class="p1"><span class="s1">.play:after{content:"";border-left:12px solid #000;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}</span></p>
-<p class="p1"><span class="s1">.fbtn{border:2px solid var(--ink);background:none;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}</span></p>
-<p class="p1"><span class="s1">.fbtn[aria-pressed=true]{background:var(--inv);color:var(--invink)}</span></p>
-<p class="p1"><span class="s1">.trow{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line)}.trow .n{flex:1;font-weight:700}.trow small{display:block;color:var(--mute);font-weight:500}</span></p>
-<p class="p1"><span class="s1">.empty{text-align:center;color:var(--mute);padding:40px 16px}</span></p>
-<p class="p1"><span class="s1">nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}</span></p>
-<p class="p1"><span class="s1">nav div{display:flex;max-width:520px;margin:0 auto}</span></p>
-<p class="p1"><span class="s1">nav button{flex:1;background:none;border:0;color:var(--mute);padding:9px 0 8px;font-size:11px;font-weight:700;cursor:pointer}</span></p>
-<p class="p1"><span class="s1">nav svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:currentColor}nav button[aria-current=page]{color:var(--ink)}nav button.mid{flex:1.25}nav button.mid span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--on);margin:-40px auto 3px;box-shadow:0 0 0 5px var(--bg)}nav button.mid svg{width:30px;height:30px;margin:0}nav button.mid{color:var(--ink)}</span></p>
-<p class="p1"><span class="s1">.sheet{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}.sheet.on{display:flex}</span></p>
-<p class="p1"><span class="s1">.panel{background:var(--bg);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:14px 14px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));animation:up .2s ease-out}</span></p>
-<p class="p1"><span class="s1">@keyframes up{from{transform:translateY(36px);opacity:.5}}@media (prefers-reduced-motion:reduce){.panel{animation:none}}</span></p>
-<p class="p1"><span class="s1">.big{display:flex;align-items:center;padding:14px 0 18px}.big .t{flex:1;text-align:center;font-weight:700}.big .t .dot{width:44px;height:44px;font-size:14px;margin:0 auto 6px}.big .s{font:400 64px/1 Anton;margin-top:4px}</span></p>
-<p class="p1"><span class="s1">.btn{display:block;width:100%;border:0;border-radius:999px;padding:14px;margin-top:12px;background:var(--inv);color:var(--invink);font-weight:700;font-size:16px;cursor:pointer}.btn.alt{background:none;border:2px solid var(--line);color:var(--ink)}</span></p>
-<p class="p1"><span class="s1">input{width:100%;border:0;border-radius:999px;background:var(--card);color:var(--ink);padding:13px 18px;font:inherit;margin-bottom:8px}</span></p>
-<p class="p1"><span class="s1">.wt{display:flex;gap:22px;margin:18px 16px 12px;align-items:flex-end}.wtb{background:none;border:0;padding:0 0 4px;font:400 26px/1 Anton;text-transform:uppercase;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer}.wtb[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}</span></p>
-<p class="p1"><span class="s1">.reels{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:5;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;background:#000}</span></p>
-<p class="p1"><span class="s1">.wt.ov{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:0;right:0;max-width:520px;margin:0 auto;justify-content:center;z-index:7}.ov .wtb{color:rgba(255,255,255,.7);text-shadow:0 1px 6px rgba(0,0,0,.6)}.ov .wtb[aria-pressed=true]{color:#fff;border-color:#fff}</span></p>
-<p class="p1"><span class="s1">.clip{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;color:#fff;overflow:hidden;cursor:pointer}</span></p>
-<p class="p1"><span class="s1">.clip:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 40px,rgba(255,255,255,.06) 40px 80px),linear-gradient(170deg,var(--c) 0%,#000 95%)}</span></p>
-<p class="p1"><span class="s1">.clip:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.75))}</span></p>
-<p class="p1"><span class="s1">.clip&gt;*{position:absolute;z-index:1}</span></p>
-<p class="p1"><span class="s1">.cbig{left:0;right:0;top:30%;text-align:center;font-size:64px;line-height:1;padding:0 16px}</span></p>
-<p class="p1"><span class="s1">.pp{left:50%;top:62%;margin:-32px 0 0 -32px;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.9);opacity:0;display:grid;place-items:center}.pp:after{content:"";border-left:18px solid #000;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}.clip.paused .pp{opacity:1}</span></p>
-<p class="p1"><span class="s1">.acts{right:10px;bottom:calc(160px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}</span></p>
-<p class="p1"><span class="s1">.ab{background:none;border:0;color:#fff;text-align:center;font-weight:700;font-size:12px;cursor:pointer}.ab svg{display:block;width:32px;height:32px;margin:0 auto 2px;fill:none;stroke:#fff;stroke-width:2}.ab[aria-pressed=true] svg{fill:var(--acc);stroke:var(--acc)}</span></p>
-<p class="p1"><span class="s1">.info{left:14px;right:76px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}.inr{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:700}.info p{margin:0;font-size:15px}</span></p>
-<p class="p1"><span class="s1">.fl{border:1.5px solid #fff;background:none;color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px;cursor:pointer}.fl[aria-pressed=true]{background:#fff;color:#000}</span></p>
-<p class="p1"><span class="s1">.note{color:var(--mute);font-size:13px;margin:0 0 12px}</span></p>
-<p class="p1"><span class="s1">.err{background:#c4122f;color:#fff;border-radius:6px;padding:8px 12px;margin-bottom:10px;font-weight:600}.err:empty{display:none}</span></p>
-<p class="p1"><span class="s1">.two{display:flex;gap:10px;margin-bottom:10px}.two&gt;*{flex:1;min-width:0}</span></p>
-<p class="p1"><span class="s1">label{display:block;font-size:12px;font-weight:700;color:var(--mute)}label input{margin:4px 0 0}</span></p>
-<p class="p1"><span class="s1">select{width:100%;border:0;border-radius:999px;background:var(--card);color:var(--ink);padding:13px 14px;font:inherit;margin-top:4px}</span></p>
-<p class="p1"><span class="s1">.qi{border-top:1px solid var(--line);padding:12px 0}.qi .two{margin:8px 0 0}</span></p>
-<p class="p1"><span class="s1">.bd{display:inline-block;font:700 11px Barlow;padding:2px 7px;border-radius:3px;background:var(--card);color:var(--mute);margin-left:6px}.bd.ok{background:var(--acc);color:var(--on);margin:0 0 8px}.bd.rv{background:#c4122f;color:#fff}</span></p>
-<p class="p1"><span class="s1">button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3b8bff;outline-offset:2px}</span></p>
-<p class="p1"><span class="s1">h3.an{font-size:20px;margin:18px 0 8px}</span></p>
-<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;div class="app"&gt;&lt;header&gt;&lt;div class="logo an"&gt;X&lt;i&gt;/&lt;/i&gt;Sports&lt;/div&gt;&lt;span&gt;&lt;button class="ib" id="acct" aria-label="Scorekeeper sign-in"&gt;&lt;svg viewBox="0 0 24 24"&gt;&lt;circle cx="12" cy="8" r="4"/&gt;&lt;path d="M4 21c0-4 4-6 8-6s8 2 8 6"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button class="ib" id="srch" aria-label="Search"&gt;&lt;svg viewBox="0 0 24 24"&gt;&lt;circle cx="11" cy="11" r="7"/&gt;&lt;path d="m20 20-4-4"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/span&gt;&lt;/header&gt;&lt;main id="main"&gt;&lt;/main&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;nav&gt;&lt;div id="nav"&gt;&lt;/div&gt;&lt;/nav&gt;</span></p>
-<p class="p1"><span class="s1">&lt;div class="sheet" id="sheet"&gt;&lt;div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Details"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"&gt;&lt;/script&gt;</span></p>
-<p class="p1"><span class="s1">&lt;script&gt;</span></p>
-<p class="p1"><span class="s1">const SUPABASE_URL="https://supabase.com/dashboard/project/efiaulgfxgsneqxprkpo/settings/api-keys",SUPABASE_ANON_KEY="sb_publishable_qhexGBSIbFoaGfpM4cXfeA_dpm2l1ra";</span></p>
-<p class="p1"><span class="s1">const T={};</span></p>
-<p class="p1"><span class="s1">const G=[];</span></p>
-<p class="p1"><span class="s1">const NEWS=[["Playoff picture: who is in after Week 12","Every classification, 6A through 2A.","#b5121b"],["Duncanville, Cedar Hill set up a district showdown","Both teams enter with a game on the line.","#1a3a8a"],["Freshman guard drops 41 at holiday tournament","The Hill Country standout is the talk of the week.","#12652f"],["Volleyball rankings: a new No. 1 in 6A","Southlake Carroll moves up after a four-set win.","#5b2c83"]];</span></p>
-<p class="p1"><span class="s1">const DIST=[["Duncanville","6-0","10-1"],["Cedar Hill","5-1","9-2"],["Pearland","4-2","8-3"],["Katy","3-3","7-4"],["Allen","1-5","4-7"],["Westlake","0-6","3-8"]];</span></p>
-<p class="p1"><span class="s1">const SP=["All","Football","Basketball","Volleyball","Baseball","Soccer"];</span></p>
-<p class="p1"><span class="s1">let tab="home",sport="All",day=0,favs=new Set(["Katy"]),wmode="live",liked=new Set();</span></p>
-<p class="p1"><span class="s1">try{const s=localStorage.getItem("xs-favs");if(s)favs=new Set(JSON.parse(s))}catch(e){}</span></p>
-<p class="p1"><span class="s1">const save=()=&gt;{try{localStorage.setItem("xs-favs",JSON.stringify([...favs]))}catch(e){}};</span></p>
-<p class="p1"><span class="s1">const $=s=&gt;document.querySelector(s);</span></p>
-<p class="p1"><span class="s1">const dl=o=&gt;{const x=new Date();x.setDate(x.getDate()+o);return[x.toLocaleDateString("en-US",{weekday:"short"}),x.getDate()]};</span></p>
-<p class="p1"><span class="s1">const lg=n=&gt;`&lt;span class="dot" style="background:${T[n][1]}"&gt;${T[n][0]}&lt;/span&gt;`;</span></p>
-<p class="p1"><span class="s1">const tr=(n,s,o,g)=&gt;`&lt;div class="tr ${g.st==="final"&amp;&amp;s&lt;o?"lost":""}"&gt;${lg(n)}&lt;span class="n"&gt;${n}&lt;/span&gt;${g.st==="pre"?"":`&lt;span class="s"&gt;${s}&lt;/span&gt;`}&lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1">const lcard=g=&gt;`&lt;button class="lc" data-g="${g.id}"&gt;&lt;div class="${g.st==="live"?"live":""}" style="font-size:12px;font-weight:700;${g.st==="live"?"":"color:var(--mute)"}"&gt;${g.time}&lt;/div&gt;${tr(g.a,g.as,g.bs,g)}${tr(g.b,g.bs,g.as,g)}&lt;/button&gt;`;</span></p>
-<p class="p1"><span class="s1">const grow=g=&gt;`&lt;button class="gr" data-g="${g.id}"&gt;&lt;span class="st ${g.st==="live"?"live":""}"&gt;${g.time}&lt;/span&gt;&lt;span class="tt"&gt;${tr(g.a,g.as,g.bs,g)}${tr(g.b,g.bs,g.as,g)}&lt;/span&gt;&lt;/button&gt;`;</span></p>
-<p class="p1"><span class="s1">function home(){</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const live=G.filter(g=&gt;g.d===0&amp;&amp;g.st==="live"),mine=Object.keys(T).filter(n=&gt;favs.has(n));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return `&lt;div class="hero"&gt;&lt;span class="tag"&gt;LIVE NOW&lt;/span&gt;&lt;h1 class="an"&gt;Duncanville vs Cedar Hill. District title on the line.&lt;/h1&gt;&lt;button class="pill" data-g="1"&gt;Follow the game&lt;/button&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>${live.length?`&lt;h2 class="an"&gt;Live now&lt;/h2&gt;&lt;div class="hs"&gt;${live.map(lcard).join("")}&lt;/div&gt;`:""}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h2 class="an"&gt;Your teams&lt;/h2&gt;${mine.length?`&lt;div class="hs"&gt;${mine.map(n=&gt;`&lt;button class="fav" data-tab="teams"&gt;${lg(n)}${n}&lt;small&gt;${T[n][2]}&lt;/small&gt;&lt;/button&gt;`).join("")}&lt;/div&gt;`:`&lt;div class="empty" style="padding:8px 16px"&gt;Follow teams to see them here.&lt;/div&gt;`}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h2 class="an"&gt;Top stories&lt;/h2&gt;${NEWS.map(n=&gt;`&lt;div class="story"&gt;&lt;i style="background:${n[2]}"&gt;&lt;/i&gt;&lt;div&gt;&lt;h4&gt;${n[0]}&lt;/h4&gt;&lt;small&gt;${n[1]}&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;`).join("")}`}</span></p>
-<p class="p1"><span class="s1">function scores(){</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const list=AG().filter(g=&gt;g.d===day&amp;&amp;(sport==="All"||g.sp===sport));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>let h=`&lt;div class="seg" role="group" aria-label="Date"&gt;${[-1,0,1,2,3].map(o=&gt;{const[l,n]=dl(o);return `&lt;button class="day" data-day="${o}" aria-pressed="${o===day}"&gt;${o===0?"Today":l}&lt;b&gt;${n}&lt;/b&gt;&lt;/button&gt;`}).join("")}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="seg" role="group" aria-label="Sport"&gt;${SP.map(s=&gt;`&lt;button class="chip" data-sp="${s}" aria-pressed="${s===sport}"&gt;${s}&lt;/button&gt;`).join("")}&lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const by={};list.forEach(g=&gt;(by[g.lg]=by[g.lg]||[]).push(g));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>Object.keys(by).forEach(k=&gt;{h+=`&lt;div class="lg"&gt;&lt;span&gt;${k}&lt;/span&gt;&lt;span&gt;${by[k].length} ${by[k].length&gt;1?"games":"game"}&lt;/span&gt;&lt;/div&gt;`+by[k].map(grow).join("")});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const pd=SUBS.filter(s=&gt;(s.status==="pending"||s.status==="review")&amp;&amp;s.d===day&amp;&amp;(sport==="All"||s.sp===sport));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(pd.length)h+=`&lt;div class="lg"&gt;&lt;span&gt;Awaiting verification&lt;/span&gt;&lt;span&gt;${pd.length}&lt;/span&gt;&lt;/div&gt;`+pd.map(s=&gt;`&lt;div class="gr" style="cursor:default;opacity:.75"&gt;&lt;span class="st"&gt;${s.status==="review"?"In review":"Unverified"}&lt;/span&gt;&lt;span class="tt"&gt;${tr(s.a,s.as,s.bs,{st:"final"})}${tr(s.b,s.bs,s.as,{st:"final"})}&lt;/span&gt;&lt;/div&gt;`).join("");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return h+(list.length||pd.length?"":`&lt;div class="empty"&gt;No games on this date. Try another day or sport.&lt;/div&gt;`)}</span></p>
-<p class="p1"><span class="s1">function watch(){if(wmode==="clips")return clips();const v=G.filter(g=&gt;g.st!=="final"&amp;&amp;g.d&lt;=1);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return wtabs()+v.map(g=&gt;`&lt;button class="vid" data-g="${g.id}" style="--c:${T[g.a][1]}"&gt;&lt;span class="tag"&gt;${g.st==="live"?"LIVE":g.time}&lt;/span&gt;&lt;span class="play"&gt;&lt;/span&gt;&lt;span class="tt2"&gt;${g.a} vs ${g.b}&lt;/span&gt;&lt;/button&gt;`).join("")}</span></p>
-<p class="p1"><span class="s1">function stories(){</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return `&lt;h2 class="an"&gt;Stories&lt;/h2&gt;&lt;div class="hero" style="height:300px"&gt;&lt;span class="tag"&gt;FEATURE&lt;/span&gt;&lt;h1 class="an" style="font-size:40px"&gt;${NEWS[0][0]}&lt;/h1&gt;&lt;button class="pill"&gt;Read story&lt;/button&gt;&lt;/div&gt;${NEWS.slice(1).map(n=&gt;`&lt;div class="story"&gt;&lt;i style="background:${n[2]}"&gt;&lt;/i&gt;&lt;div&gt;&lt;h4&gt;${n[0]}&lt;/h4&gt;&lt;small&gt;${n[1]}&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;`).join("")}`}</span></p>
-<p class="p1"><span class="s1">const CL=[{id:1,t:"Duncanville",sp:"Football",big:"72 YD TD",cap:"Kickoff return to open the second half. The crowd goes wild.",l:2840,c:96},{id:2,t:"Cedar Hill",sp:"Football",big:"PICK SIX",cap:"Read the quarterback's eyes the whole way for a 45-yard return.",l:1920,c:58},{id:3,t:"Southlake Carroll",sp:"Volleyball",big:"MATCH POINT",cap:"The final point of a four-set win over Allen.",l:3410,c:120},{id:4,t:"Alamo Heights",sp:"Basketball",big:"BUZZER BEATER",cap:"A three at the horn wins it 61-58.",l:5120,c:204},{id:5,t:"Aledo",sp:"Football",big:"GOAL-LINE STAND",cap:"Fourth and goal, and Argyle gets nothing.",l:1330,c:41},{id:6,t:"El Paso Eastwood",sp:"Soccer",big:"TOP BIN",cap:"A free kick from 30 yards finds the corner.",l:970,c:33}];</span></p>
-<p class="p1"><span class="s1">const fmt=n=&gt;n&gt;=1000?(n/1000).toFixed(1)+"K":n;</span></p>
-<p class="p1"><span class="s1">function wtabs(){return `&lt;div class="wt${wmode==="clips"?" ov":""}"&gt;&lt;button class="wtb" data-wm="live" aria-pressed="${wmode==="live"}"&gt;Livestreams&lt;/button&gt;&lt;button class="wtb" data-wm="clips" aria-pressed="${wmode==="clips"}"&gt;Clips&lt;/button&gt;&lt;/div&gt;`}</span></p>
-<p class="p1"><span class="s1">function clips(){return wtabs()+`&lt;div class="reels" tabindex="0" aria-label="Clips"&gt;${CL.map(c=&gt;`&lt;div class="clip" data-clip style="--c:${T[c.t][1]}"&gt;&lt;span class="tag" style="left:14px;top:64px"&gt;${c.sp}&lt;/span&gt;&lt;div class="cbig an"&gt;${c.big}&lt;/div&gt;&lt;span class="pp"&gt;&lt;/span&gt;&lt;div class="acts"&gt;&lt;button class="ab" data-like="${c.id}" aria-pressed="${liked.has(c.id)}" aria-label="Like"&gt;&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M12 21s-8-5.3-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.7-8 11-8 11z"/&gt;&lt;/svg&gt;&lt;b&gt;${fmt(c.l+(liked.has(c.id)?1:0))}&lt;/b&gt;&lt;/button&gt;&lt;button class="ab" data-cm="${c.id}" aria-label="Comments"&gt;&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M4 4h16v12H8l-4 4z"/&gt;&lt;/svg&gt;&lt;b&gt;${c.c}&lt;/b&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class="info"&gt;&lt;div class="inr"&gt;${lg(c.t)}&lt;span&gt;${c.t}&lt;/span&gt;&lt;button class="fl" data-cf="${c.t}" aria-pressed="${favs.has(c.t)}"&gt;${favs.has(c.t)?"Following":"Follow"}&lt;/button&gt;&lt;/div&gt;&lt;p&gt;${c.cap}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`).join("")}&lt;/div&gt;`}</span></p>
-<p class="p1"><span class="s1">function teams(){</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return `&lt;h2 class="an"&gt;District 11 · 6A&lt;/h2&gt;&lt;div class="tab-st scroll"&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;TEAM&lt;/th&gt;&lt;th&gt;DIST&lt;/th&gt;&lt;th&gt;ALL&lt;/th&gt;&lt;/tr&gt;${DIST.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${r[0]}&lt;/td&gt;&lt;td&gt;${r[1]}&lt;/td&gt;&lt;td&gt;${r[2]}&lt;/td&gt;&lt;/tr&gt;`).join("")}&lt;/table&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h2 class="an"&gt;All teams&lt;/h2&gt;${Object.keys(T).map(n=&gt;`&lt;div class="trow"&gt;${lg(n)}&lt;span class="n"&gt;${n}&lt;small&gt;${T[n][3]} · ${T[n][2]}&lt;/small&gt;&lt;/span&gt;&lt;button class="fbtn" data-fav="${n}" aria-pressed="${favs.has(n)}"&gt;${favs.has(n)?"Following":"Follow"}&lt;/button&gt;&lt;/div&gt;`).join("")}`}</span></p>
-<p class="p1"><span class="s1">function render(){const ac=$("#acct");if(ac)ac.style.color=cur?"var(--acc)":"";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>$("#main").innerHTML={home,scores,watch,stories,teams}[tab]();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const ic={home:"M12 3 3 11h2v9h5v-6h4v6h5v-9h2z",scores:"M3 5h18v14H3zm4 4v6h2V9zm4 2v4h2v-4zm4-3v7h2V8z",watch:"M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm6 4v6l5-3z",stories:"M4 4h16v16H4zm3 3v3h10V7zm0 5v2h10v-2zm0 4v1h6v-1z",teams:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"};</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const lb={home:"Home",scores:"Scores",watch:"Watch",stories:"Stories",teams:"Teams"};</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>$("#nav").innerHTML=Object.keys(lb).map(k=&gt;`&lt;button data-tab="${k}" ${k==="watch"?'class="mid"':""} ${tab===k?'aria-current="page"':""}&gt;${k==="watch"?"&lt;span&gt;":""}&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="${ic[k]}"/&gt;&lt;/svg&gt;${k==="watch"?"&lt;/span&gt;":""}${lb[k]}&lt;/button&gt;`).join("")}</span></p>
-<p class="p1"><span class="s1">function sheet(h){$("#panel").innerHTML=h;$("#sheet").classList.add("on");const f=$("#panel").querySelector("input,[data-close]");f&amp;&amp;f.focus()}</span></p>
-<p class="p1"><span class="s1">function game(id){const g=AG().find(x=&gt;x.id===id),pre=g.st==="pre";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const t=(n,s)=&gt;`&lt;div class="t"&gt;${lg(n)}${n}${pre?"":`&lt;div class="s"&gt;${s}&lt;/div&gt;`}&lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>let h=`&lt;div style="color:var(--mute);font-weight:600;font-size:13px"&gt;${g.lg}&lt;/div&gt;&lt;div class="${g.st==="live"?"live":""}" style="font-weight:700;margin-top:4px"&gt;${g.time}&lt;/div&gt;&lt;div class="big"&gt;${t(g.a,g.as)}${t(g.b,g.bs)}&lt;/div&gt;${g.vf?`&lt;span class="bd ok"&gt;${g.vf}&lt;/span&gt;`:""}`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(g.box)h+=`&lt;div class="scroll"&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;&lt;/th&gt;${g.box.p.map(p=&gt;`&lt;th&gt;${p}&lt;/th&gt;`).join("")}&lt;th&gt;${g.sp==="Volleyball"?"SETS":"T"}&lt;/th&gt;&lt;/tr&gt;${[["a",g.a,g.as],["b",g.b,g.bs]].map(([k,n,s])=&gt;`&lt;tr&gt;&lt;td&gt;&lt;b&gt;${T[n][0]}&lt;/b&gt;&lt;/td&gt;${g.box[k].map(v=&gt;`&lt;td&gt;${v===null?"–":v}&lt;/td&gt;`).join("")}&lt;td&gt;&lt;b&gt;${s}&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;`).join("")}&lt;/table&gt;&lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>else h+=`&lt;div class="empty"&gt;${g.st==="pre"?"The box score appears here once the game starts.":"No box score yet. Only the final score was reported."}&lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>h+=statsHtml(g);sheet(h+`&lt;button class="btn"&gt;${g.st==="live"?"Watch live":"Watch"}&lt;/button&gt;${canEdit(g)?`&lt;button class="btn alt" data-edit="${g.id}"&gt;Edit game&lt;/button&gt;`:""}&lt;button class="btn alt" data-close&gt;Close&lt;/button&gt;`)}</span></p>
-<p class="p1"><span class="s1">let SUBS=[];</span></p>
-<p class="p1"><span class="s1">let cur=null;</span></p>
-<p class="p1"><span class="s1">const saveS=()=&gt;{try{localStorage.setItem("xs-subs",JSON.stringify(SUBS))}catch(e){}};</span></p>
-<p class="p1"><span class="s1">const gk=s=&gt;s.sp+"|"+s.d+"|"+[s.a,s.b].sort().join("|");</span></p>
-<p class="p1"><span class="s1">const sc=(s,t)=&gt;t===s.a?s.as:s.bs;</span></p>
-<p class="p1"><span class="s1">const toGame=s=&gt;({id:s.id,sp:s.sp,d:s.d,st:"final",time:"Final",a:s.a,b:s.b,as:s.as,bs:s.bs,lg:s.sp+" · Community reported",vf:s.how});</span></p>
-<p class="p1"><span class="s1">const AG=()=&gt;G.concat(SUBS.filter(s=&gt;s.status==="verified").map(toGame));</span></p>
-<p class="p1"><span class="s1">const STATS={Football:["Pass yds","Rush yds","Turnovers"],Basketball:["Rebounds","Assists","Turnovers"],Volleyball:["Kills","Aces","Blocks"],Baseball:["Hits","Runs","Errors"],Soccer:["Shots","Corners","Fouls"]};</span></p>
-<p class="p1"><span class="s1">const esc=s=&gt;String(s).replace(/[&amp;&lt;&gt;"]/g,c=&gt;({"&amp;":"&amp;amp;","&lt;":"&amp;lt;","&gt;":"&amp;gt;",'"':"&amp;quot;"}[c]));</span></p>
-<p class="p1"><span class="s1">const canEdit=g=&gt;cur&amp;&amp;G.includes(g)&amp;&amp;(cur.role==="admin"||g.a===cur.school||g.b===cur.school);</span></p>
-<p class="p1"><span class="s1">const statsHtml=g=&gt;{const L=STATS[g.sp]||[];let h="";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(g.stats&amp;&amp;[...g.stats.a,...g.stats.b].some(x=&gt;x!=null))h+=`&lt;h3 class="an"&gt;Team stats&lt;/h3&gt;&lt;div class="scroll"&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;${T[g.a][0]}&lt;/th&gt;&lt;th&gt;${T[g.b][0]}&lt;/th&gt;&lt;/tr&gt;${L.map((l,i)=&gt;`&lt;tr&gt;&lt;td&gt;${l}&lt;/td&gt;&lt;td&gt;${g.stats.a[i]??"–"}&lt;/td&gt;&lt;td&gt;${g.stats.b[i]??"–"}&lt;/td&gt;&lt;/tr&gt;`).join("")}&lt;/table&gt;&lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(g.top)h+=`&lt;p class="note" style="margin-top:12px"&gt;&lt;b&gt;Top performer:&lt;/b&gt; ${esc(g.top)}&lt;/p&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(g.by)h+=`&lt;p class="note"&gt;Updated by ${esc(g.by)}&lt;/p&gt;`;return h};</span></p>
-<p class="p1"><span class="s1">function editForm(g){const L=STATS[g.sp]||[],n=(id,v)=&gt;`&lt;input id="${id}" type="number" min="0" inputmode="numeric" value="${v??""}"&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return `&lt;h2 class="an" style="margin:0 0 4px"&gt;Edit game&lt;/h2&gt;&lt;p class="note"&gt;${g.a} vs ${g.b}. Every change is logged with your name.&lt;/p&gt;&lt;div class="err" id="ferr" role="alert"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="two"&gt;&lt;label&gt;Status&lt;select id="e-st"&gt;&lt;option value="pre"&gt;Upcoming&lt;/option&gt;&lt;option value="live"&gt;Live&lt;/option&gt;&lt;option value="final"&gt;Final&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Clock or time&lt;input id="e-t" value="${esc(g.time)}"&gt;&lt;/label&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="two"&gt;&lt;label&gt;${g.a} score${n("e-as",g.as)}&lt;/label&gt;&lt;label&gt;${g.b} score${n("e-bs",g.bs)}&lt;/label&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h3 class="an"&gt;Team stats&lt;/h3&gt;${L.map((l,i)=&gt;`&lt;div class="two"&gt;&lt;label&gt;${l} (${T[g.a][0]})${n("e-a"+i,g.stats?.a[i])}&lt;/label&gt;&lt;label&gt;${l} (${T[g.b][0]})${n("e-b"+i,g.stats?.b[i])}&lt;/label&gt;&lt;/div&gt;`).join("")}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label&gt;Top performer&lt;input id="e-top" value="${esc(g.top||"")}"&gt;&lt;/label&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button class="btn" data-save="${g.id}"&gt;Save changes&lt;/button&gt;&lt;button class="btn alt" data-close&gt;Cancel&lt;/button&gt;`}</span></p>
-<p class="p1"><span class="s1">let SB=null;</span></p>
-<p class="p1"><span class="s1">function signIn(){return `&lt;h2 class="an" style="margin:0 0 4px"&gt;Scorekeeper sign-in&lt;/h2&gt;&lt;p class="note"&gt;Anyone can view scores and stats. Only approved scorekeepers can change them. Enter your email and we'll send a sign-in link.&lt;/p&gt;&lt;div class="err" id="ferr" role="alert"&gt;&lt;/div&gt;&lt;label&gt;Email&lt;input id="s-e" type="email" autocomplete="email"&gt;&lt;/label&gt;&lt;button class="btn" data-magic&gt;Email me a sign-in link&lt;/button&gt;&lt;button class="btn alt" data-close&gt;Close&lt;/button&gt;`}</span></p>
-<p class="p1"><span class="s1">function reqForm(){return `&lt;h3 class="an"&gt;Request scorekeeper access&lt;/h3&gt;&lt;div class="err" id="ferr" role="alert"&gt;&lt;/div&gt;&lt;div class="two"&gt;&lt;label&gt;Your name&lt;input id="r-n" autocomplete="name"&gt;&lt;/label&gt;&lt;label&gt;Role&lt;select id="r-t"&gt;&lt;option&gt;Head coach&lt;/option&gt;&lt;option&gt;Athletic director&lt;/option&gt;&lt;option&gt;Volunteer scorekeeper&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;label&gt;School&lt;select id="r-s"&gt;${Object.keys(T).sort().map(x=&gt;`&lt;option&gt;${x}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;&lt;button class="btn" data-req&gt;Request access&lt;/button&gt;`}</span></p>
-<p class="p1"><span class="s1">function account(){const u=cur,a=u.role==="admin",sk=u.role==="scorekeeper";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const b=a?"Admin. You can edit any game and manage scorekeepers.":sk?`Scorekeeper for ${esc(u.school)}. You can edit games that involve ${esc(u.school)}.`:"You're signed in as a viewer. Ask an admin for scorekeeper access below.";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return `&lt;h2 class="an" style="margin:0 0 4px"&gt;${esc(u.name)}&lt;/h2&gt;&lt;p class="note"&gt;${b}&lt;/p&gt;${a?`&lt;button class="btn" data-adm&gt;Admin panel&lt;/button&gt;`:""}${u.role==="viewer"?reqForm():""}&lt;button class="btn alt" data-logout&gt;Sign out&lt;/button&gt;&lt;button class="btn alt" data-close&gt;Close&lt;/button&gt;`}</span></p>
-<p class="p1"><span class="s1">async function adminLoad(){const[r,u,l]=await Promise.all([SB.from("access_requests").select("*").eq("status","pending").order("created_at"),SB.from("profiles").select("*").eq("role","scorekeeper"),SB.from("change_log").select("*").order("created_at",{ascending:false}).limit(30)]);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const em=t=&gt;`&lt;div class="empty" style="padding:14px"&gt;${t}&lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return `&lt;h2 class="an" style="margin:0 0 4px"&gt;Admin&lt;/h2&gt;&lt;h3 class="an"&gt;Access requests&lt;/h3&gt;${(r.data||[]).map(x=&gt;`&lt;div class="qi"&gt;&lt;b&gt;${esc(x.name)}&lt;/b&gt; · ${esc(x.school)}&lt;br&gt;&lt;small&gt;${esc(x.title||"")}&lt;/small&gt;&lt;div class="two"&gt;&lt;button class="fbtn" data-appr="${x.id}"&gt;Approve&lt;/button&gt;&lt;button class="fbtn" data-deny="${x.id}"&gt;Deny&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join("")||em("No requests waiting.")}&lt;h3 class="an"&gt;Scorekeepers&lt;/h3&gt;${(u.data||[]).map(x=&gt;`&lt;div class="qi"&gt;&lt;b&gt;${esc(x.name||x.email)}&lt;/b&gt; · ${esc(x.school||"")}&lt;div class="two"&gt;&lt;button class="fbtn" data-rm="${x.id}"&gt;Remove access&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join("")||em("No scorekeepers yet.")}&lt;h3 class="an"&gt;Change history&lt;/h3&gt;${(l.data||[]).map(x=&gt;`&lt;div class="qi"&gt;&lt;small&gt;${new Date(x.created_at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})} · ${esc(x.who||"System")}&lt;/small&gt;&lt;div&gt;${esc(x.summary)}&lt;/div&gt;&lt;/div&gt;`).join("")||em("No changes yet.")}&lt;button class="btn alt" data-back&gt;Back&lt;/button&gt;&lt;button class="btn alt" data-close&gt;Close&lt;/button&gt;`}</span></p>
-<p class="p1"><span class="s1">async function loadData(){</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const[t,g]=await Promise.all([SB.from("teams").select("*"),SB.from("games").select("*").order("id")]);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(t.error||g.error){$("#main").innerHTML=`&lt;div class="empty"&gt;Couldn't load data. Check your Supabase URL, key and setup.&lt;/div&gt;`;return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>Object.keys(T).forEach(k=&gt;delete T[k]);t.data.forEach(r=&gt;T[r.name]=[r.abbr,r.color,r.class,r.city]);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const today=new Date();today.setHours(0,0,0,0);G.length=0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>g.data.forEach(r=&gt;G.push({id:r.id,sp:r.sport,d:Math.round((new Date(r.game_date+"T00:00:00")-today)/864e5),st:r.status,time:r.clock||(r.status==="final"?"Final":""),a:r.team_a,b:r.team_b,as:r.score_a,bs:r.score_b,box:r.box||undefined,lg:r.league_label||r.sport,stats:r.stats||undefined,top:r.top_performer,by:r.updated_by}));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(!(tab==="watch"&amp;&amp;wmode==="clips"))render()}</span></p>
-<p class="p1"><span class="s1">async function loadMe(){</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const{data:{session}}=await SB.auth.getSession();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(!session){cur=null;render();return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const{data}=await SB.from("profiles").select("*").eq("id",session.user.id).single();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const em=session.user.email;cur=data?{id:data.id,name:data.name||em,role:data.role,school:data.school}:{id:session.user.id,name:em,role:"viewer"};render()}</span></p>
-<p class="p1"><span class="s1">async function init(){</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(!SUPABASE_URL||!SUPABASE_ANON_KEY){$("#main").innerHTML=`&lt;div class="empty"&gt;Add your Supabase URL and public key at the top of this file's script. See SETUP.md.&lt;/div&gt;`;return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>$("#main").innerHTML=`&lt;div class="empty"&gt;Loading...&lt;/div&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>SB=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>SB.auth.onAuthStateChange(()=&gt;{setTimeout(loadMe,0)});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>await loadData();await loadMe();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>SB.channel("games-live").on("postgres_changes",{event:"*",schema:"public",table:"games"},()=&gt;loadData()).subscribe()}</span></p>
-<p class="p1"><span class="s1">function search(q=""){q=q.toLowerCase();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const r=Object.keys(T).filter(n=&gt;n.toLowerCase().includes(q));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return `&lt;input id="q" placeholder="Search Texas teams" value="${q}" autocomplete="off"&gt;&lt;div id="res"&gt;${r.map(n=&gt;`&lt;div class="trow" style="padding-left:0;padding-right:0"&gt;${lg(n)}&lt;span class="n"&gt;${n}&lt;small&gt;${T[n][3]} · ${T[n][2]}&lt;/small&gt;&lt;/span&gt;&lt;button class="fbtn" data-fav="${n}" data-keep aria-pressed="${favs.has(n)}"&gt;${favs.has(n)?"Following":"Follow"}&lt;/button&gt;&lt;/div&gt;`).join("")||`&lt;div class="empty"&gt;No teams match. Check the spelling or try the city.&lt;/div&gt;`}&lt;/div&gt;&lt;button class="btn alt" data-close&gt;Close&lt;/button&gt;`}</span></p>
-<p class="p1"><span class="s1">const close=()=&gt;$("#sheet").classList.remove("on");</span></p>
-<p class="p1"><span class="s1">document.addEventListener("click",async e=&gt;{</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const c=e.target.closest("[data-sp],[data-day],[data-tab],[data-g],[data-fav],[data-close],[data-wm],[data-like],[data-cf],[data-cm],[data-clip],[data-submit],[data-queue],[data-mod],[data-again],#sub,#acct,[data-login],[data-logout],[data-back],[data-adm],[data-req],[data-appr],[data-deny],[data-rm],[data-edit],[data-save],#srch");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(e.target===$("#sheet")||(c&amp;&amp;c.hasAttribute("data-close")))return close();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(!c)return;const d=c.dataset;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(c.id==="srch")return sheet(search());</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(c.id==="acct")return sheet(cur?account():signIn());</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(c.hasAttribute("data-magic")){const em=$("#s-e").value.trim();if(!em){$("#ferr").textContent="Enter your email.";return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const{error}=await SB.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href.split("#")[0]}});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(error){$("#ferr").textContent=error.message;return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return sheet(`&lt;h2 class="an" style="margin:0 0 8px"&gt;Check your email&lt;/h2&gt;&lt;p&gt;We sent a sign-in link to ${esc(em)}. Open it on this device.&lt;/p&gt;&lt;button class="btn alt" data-close&gt;Close&lt;/button&gt;`)}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(c.hasAttribute("data-logout")){await SB.auth.signOut();cur=null;render();return close()}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(c.hasAttribute("data-back"))return sheet(account());</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(c.hasAttribute("data-adm"))return sheet(await adminLoad());</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(c.hasAttribute("data-req")){const nm=$("#r-n").value.trim();if(!nm){$("#ferr").textContent="Add your name.";return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const{error}=await SB.from("access_requests").insert({user_id:cur.id,name:nm,title:$("#r-t").value,school:$("#r-s").value});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(error){$("#ferr").textContent=error.code==="23505"?"You already have a request waiting.":error.message;return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return sheet(`&lt;h2 class="an" style="margin:0 0 8px"&gt;Request sent&lt;/h2&gt;&lt;p&gt;An admin will review it. You can't edit anything until you're approved.&lt;/p&gt;&lt;button class="btn alt" data-close&gt;Close&lt;/button&gt;`)}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(d.appr||d.deny||d.rm){const{error}=d.rm?await SB.rpc("revoke_scorekeeper",{target:d.rm}):await SB.rpc(d.appr?"approve_request":"deny_request",{req_id:+(d.appr||d.deny)});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>$("#panel").innerHTML=(error?`&lt;div class="err"&gt;${esc(error.message)}&lt;/div&gt;`:"")+await adminLoad();return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(d.edit){const g=G.find(x=&gt;x.id==d.edit);if(cur&amp;&amp;canEdit(g)){sheet(editForm(g));$("#e-st").value=g.st}return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(d.save){const g=G.find(x=&gt;x.id==d.save);if(!cur||!canEdit(g))return;const v=i=&gt;$("#"+i).value.trim(),as=parseInt(v("e-as"),10),bs=parseInt(v("e-bs"),10),st=v("e-st");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(st!=="pre"&amp;&amp;(!(as&gt;=0)||!(bs&gt;=0))){$("#ferr").textContent="Enter a score for both teams.";return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const L=STATS[g.sp]||[],rd=p=&gt;L.map((_,i)=&gt;{const x=parseInt(v(p+i),10);return x&gt;=0?x:null});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const{data,error}=await SB.from("games").update({status:st,clock:v("e-t")||null,score_a:as&gt;=0?as:0,score_b:bs&gt;=0?bs:0,stats:{a:rd("e-a"),b:rd("e-b")},top_performer:v("e-top")||null}).eq("id",g.id).select();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(error||!data.length){$("#ferr").textContent=error?error.message:"You don't have permission to edit this game.";return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>await loadData();return game(g.id)}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(d.wm){wmode=d.wm;render();return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(d.like){const id=+d.like,cl=CL.find(x=&gt;x.id===id);liked.has(id)?liked.delete(id):liked.add(id);c.setAttribute("aria-pressed",liked.has(id));c.querySelector("b").textContent=fmt(cl.l+(liked.has(id)?1:0));return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(d.cf){favs.has(d.cf)?favs.delete(d.cf):favs.add(d.cf);save();c.setAttribute("aria-pressed",favs.has(d.cf));c.textContent=favs.has(d.cf)?"Following":"Follow";return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(d.cm){return sheet(`&lt;h2 class="an" style="margin:0 0 12px"&gt;Comments&lt;/h2&gt;${[["Friday Night Fan","That return was unreal."],["Coach T","Kids played their hearts out."],["Mia","Watched this ten times already."]].map(x=&gt;`&lt;div style="padding:10px 0;border-top:1px solid var(--line)"&gt;&lt;b&gt;${x[0]}&lt;/b&gt;&lt;div&gt;${x[1]}&lt;/div&gt;&lt;/div&gt;`).join("")}&lt;button class="btn alt" data-close&gt;Close&lt;/button&gt;`)}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(d.clip!==undefined){c.classList.toggle("paused");return}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(d.g)return game(+d.g);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if(d.fav){favs.has(d.fav)?favs.delete(d.fav):favs.add(d.fav);save();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(c.hasAttribute("data-keep")){const v=$("#q").value;$("#panel").innerHTML=search(v);$("#q").focus();return}}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>else if(d.sp)sport=d.sp;else if(d.day!==undefined)day=+d.day;else if(d.tab){tab=d.tab;close();scrollTo(0,0)}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>render()});</span></p>
-<p class="p1"><span class="s1">document.addEventListener("input",e=&gt;{if(e.target.id==="q"){const p=$("#panel");p.innerHTML=search(e.target.value);const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}});</span></p>
-<p class="p1"><span class="s1">document.addEventListener("keydown",e=&gt;{if(e.key==="Escape")close()});</span></p>
-<p class="p1"><span class="s1">init();</span></p>
-<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1"></span><br></p>
+<div class="app"><header><div class="logo an">X<i>/</i>Sports</div><span><button class="ib" id="acct" aria-label="Scorekeeper sign-in"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button><button class="ib" id="srch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></span></header><main id="main"></main></div>
+<nav><div id="nav"></div></nav>
+<div class="sheet" id="sheet"><div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Details"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL="https://supabase.com/dashboard/project/efiaulgfxgsneqxprkpo/settings/api-keys",SUPABASE_ANON_KEY="sb_publishable_qhexGBSIbFoaGfpM4cXfeA_dpm2l1ra";
+const T={};
+const G=[];
+const NEWS=[["Playoff picture: who is in after Week 12","Every classification, 6A through 2A.","#b5121b"],["Duncanville, Cedar Hill set up a district showdown","Both teams enter with a game on the line.","#1a3a8a"],["Freshman guard drops 41 at holiday tournament","The Hill Country standout is the talk of the week.","#12652f"],["Volleyball rankings: a new No. 1 in 6A","Southlake Carroll moves up after a four-set win.","#5b2c83"]];
+const DIST=[["Duncanville","6-0","10-1"],["Cedar Hill","5-1","9-2"],["Pearland","4-2","8-3"],["Katy","3-3","7-4"],["Allen","1-5","4-7"],["Westlake","0-6","3-8"]];
+const SP=["All","Football","Basketball","Volleyball","Baseball","Soccer"];
+let tab="home",sport="All",day=0,favs=new Set(["Katy"]),wmode="live",liked=new Set();
+try{const s=localStorage.getItem("xs-favs");if(s)favs=new Set(JSON.parse(s))}catch(e){}
+const save=()=>{try{localStorage.setItem("xs-favs",JSON.stringify([...favs]))}catch(e){}};
+const $=s=>document.querySelector(s);
+const dl=o=>{const x=new Date();x.setDate(x.getDate()+o);return[x.toLocaleDateString("en-US",{weekday:"short"}),x.getDate()]};
+const lg=n=>`<span class="dot" style="background:${T[n][1]}">${T[n][0]}</span>`;
+const tr=(n,s,o,g)=>`<div class="tr ${g.st==="final"&&s<o?"lost":""}">${lg(n)}<span class="n">${n}</span>${g.st==="pre"?"":`<span class="s">${s}</span>`}</div>`;
+const lcard=g=>`<button class="lc" data-g="${g.id}"><div class="${g.st==="live"?"live":""}" style="font-size:12px;font-weight:700;${g.st==="live"?"":"color:var(--mute)"}">${g.time}</div>${tr(g.a,g.as,g.bs,g)}${tr(g.b,g.bs,g.as,g)}</button>`;
+const grow=g=>`<button class="gr" data-g="${g.id}"><span class="st ${g.st==="live"?"live":""}">${g.time}</span><span class="tt">${tr(g.a,g.as,g.bs,g)}${tr(g.b,g.bs,g.as,g)}</span></button>`;
+function home(){
+ const live=G.filter(g=>g.d===0&&g.st==="live"),mine=Object.keys(T).filter(n=>favs.has(n));
+ return `<div class="hero"><span class="tag">LIVE NOW</span><h1 class="an">Duncanville vs Cedar Hill. District title on the line.</h1><button class="pill" data-g="1">Follow the game</button></div>
+ ${live.length?`<h2 class="an">Live now</h2><div class="hs">${live.map(lcard).join("")}</div>`:""}
+ <h2 class="an">Your teams</h2>${mine.length?`<div class="hs">${mine.map(n=>`<button class="fav" data-tab="teams">${lg(n)}${n}<small>${T[n][2]}</small></button>`).join("")}</div>`:`<div class="empty" style="padding:8px 16px">Follow teams to see them here.</div>`}
+ <h2 class="an">Top stories</h2>${NEWS.map(n=>`<div class="story"><i style="background:${n[2]}"></i><div><h4>${n[0]}</h4><small>${n[1]}</small></div></div>`).join("")}`}
+function scores(){
+ const list=AG().filter(g=>g.d===day&&(sport==="All"||g.sp===sport));
+ let h=`<div class="seg" role="group" aria-label="Date">${[-1,0,1,2,3].map(o=>{const[l,n]=dl(o);return `<button class="day" data-day="${o}" aria-pressed="${o===day}">${o===0?"Today":l}<b>${n}</b></button>`}).join("")}</div>
+ <div class="seg" role="group" aria-label="Sport">${SP.map(s=>`<button class="chip" data-sp="${s}" aria-pressed="${s===sport}">${s}</button>`).join("")}</div>`;
+ const by={};list.forEach(g=>(by[g.lg]=by[g.lg]||[]).push(g));
+ Object.keys(by).forEach(k=>{h+=`<div class="lg"><span>${k}</span><span>${by[k].length} ${by[k].length>1?"games":"game"}</span></div>`+by[k].map(grow).join("")});
+ const pd=SUBS.filter(s=>(s.status==="pending"||s.status==="review")&&s.d===day&&(sport==="All"||s.sp===sport));
+ if(pd.length)h+=`<div class="lg"><span>Awaiting verification</span><span>${pd.length}</span></div>`+pd.map(s=>`<div class="gr" style="cursor:default;opacity:.75"><span class="st">${s.status==="review"?"In review":"Unverified"}</span><span class="tt">${tr(s.a,s.as,s.bs,{st:"final"})}${tr(s.b,s.bs,s.as,{st:"final"})}</span></div>`).join("");
+ return h+(list.length||pd.length?"":`<div class="empty">No games on this date. Try another day or sport.</div>`)}
+function watch(){if(wmode==="clips")return clips();const v=G.filter(g=>g.st!=="final"&&g.d<=1);
+ return wtabs()+v.map(g=>`<button class="vid" data-g="${g.id}" style="--c:${T[g.a][1]}"><span class="tag">${g.st==="live"?"LIVE":g.time}</span><span class="play"></span><span class="tt2">${g.a} vs ${g.b}</span></button>`).join("")}
+function stories(){
+ return `<h2 class="an">Stories</h2><div class="hero" style="height:300px"><span class="tag">FEATURE</span><h1 class="an" style="font-size:40px">${NEWS[0][0]}</h1><button class="pill">Read story</button></div>${NEWS.slice(1).map(n=>`<div class="story"><i style="background:${n[2]}"></i><div><h4>${n[0]}</h4><small>${n[1]}</small></div></div>`).join("")}`}
+const CL=[{id:1,t:"Duncanville",sp:"Football",big:"72 YD TD",cap:"Kickoff return to open the second half. The crowd goes wild.",l:2840,c:96},{id:2,t:"Cedar Hill",sp:"Football",big:"PICK SIX",cap:"Read the quarterback's eyes the whole way for a 45-yard return.",l:1920,c:58},{id:3,t:"Southlake Carroll",sp:"Volleyball",big:"MATCH POINT",cap:"The final point of a four-set win over Allen.",l:3410,c:120},{id:4,t:"Alamo Heights",sp:"Basketball",big:"BUZZER BEATER",cap:"A three at the horn wins it 61-58.",l:5120,c:204},{id:5,t:"Aledo",sp:"Football",big:"GOAL-LINE STAND",cap:"Fourth and goal, and Argyle gets nothing.",l:1330,c:41},{id:6,t:"El Paso Eastwood",sp:"Soccer",big:"TOP BIN",cap:"A free kick from 30 yards finds the corner.",l:970,c:33}];
+const fmt=n=>n>=1000?(n/1000).toFixed(1)+"K":n;
+function wtabs(){return `<div class="wt${wmode==="clips"?" ov":""}"><button class="wtb" data-wm="live" aria-pressed="${wmode==="live"}">Livestreams</button><button class="wtb" data-wm="clips" aria-pressed="${wmode==="clips"}">Clips</button></div>`}
+function clips(){return wtabs()+`<div class="reels" tabindex="0" aria-label="Clips">${CL.map(c=>`<div class="clip" data-clip style="--c:${T[c.t][1]}"><span class="tag" style="left:14px;top:64px">${c.sp}</span><div class="cbig an">${c.big}</div><span class="pp"></span><div class="acts"><button class="ab" data-like="${c.id}" aria-pressed="${liked.has(c.id)}" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.7-8 11-8 11z"/></svg><b>${fmt(c.l+(liked.has(c.id)?1:0))}</b></button><button class="ab" data-cm="${c.id}" aria-label="Comments"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg><b>${c.c}</b></button></div><div class="info"><div class="inr">${lg(c.t)}<span>${c.t}</span><button class="fl" data-cf="${c.t}" aria-pressed="${favs.has(c.t)}">${favs.has(c.t)?"Following":"Follow"}</button></div><p>${c.cap}</p></div></div>`).join("")}</div>`}
+function teams(){
+ return `<h2 class="an">District 11 · 6A</h2><div class="tab-st scroll"><table><tr><th>TEAM</th><th>DIST</th><th>ALL</th></tr>${DIST.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div>
+ <h2 class="an">All teams</h2>${Object.keys(T).map(n=>`<div class="trow">${lg(n)}<span class="n">${n}<small>${T[n][3]} · ${T[n][2]}</small></span><button class="fbtn" data-fav="${n}" aria-pressed="${favs.has(n)}">${favs.has(n)?"Following":"Follow"}</button></div>`).join("")}`}
+function render(){const ac=$("#acct");if(ac)ac.style.color=cur?"var(--acc)":"";
+ $("#main").innerHTML={home,scores,watch,stories,teams}[tab]();
+ const ic={home:"M12 3 3 11h2v9h5v-6h4v6h5v-9h2z",scores:"M3 5h18v14H3zm4 4v6h2V9zm4 2v4h2v-4zm4-3v7h2V8z",watch:"M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm6 4v6l5-3z",stories:"M4 4h16v16H4zm3 3v3h10V7zm0 5v2h10v-2zm0 4v1h6v-1z",teams:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"};
+ const lb={home:"Home",scores:"Scores",watch:"Watch",stories:"Stories",teams:"Teams"};
+ $("#nav").innerHTML=Object.keys(lb).map(k=>`<button data-tab="${k}" ${k==="watch"?'class="mid"':""} ${tab===k?'aria-current="page"':""}>${k==="watch"?"<span>":""}<svg viewBox="0 0 24 24"><path d="${ic[k]}"/></svg>${k==="watch"?"</span>":""}${lb[k]}</button>`).join("")}
+function sheet(h){$("#panel").innerHTML=h;$("#sheet").classList.add("on");const f=$("#panel").querySelector("input,[data-close]");f&&f.focus()}
+function game(id){const g=AG().find(x=>x.id===id),pre=g.st==="pre";
+ const t=(n,s)=>`<div class="t">${lg(n)}${n}${pre?"":`<div class="s">${s}</div>`}</div>`;
+ let h=`<div style="color:var(--mute);font-weight:600;font-size:13px">${g.lg}</div><div class="${g.st==="live"?"live":""}" style="font-weight:700;margin-top:4px">${g.time}</div><div class="big">${t(g.a,g.as)}${t(g.b,g.bs)}</div>${g.vf?`<span class="bd ok">${g.vf}</span>`:""}`;
+ if(g.box)h+=`<div class="scroll"><table><tr><th></th>${g.box.p.map(p=>`<th>${p}</th>`).join("")}<th>${g.sp==="Volleyball"?"SETS":"T"}</th></tr>${[["a",g.a,g.as],["b",g.b,g.bs]].map(([k,n,s])=>`<tr><td><b>${T[n][0]}</b></td>${g.box[k].map(v=>`<td>${v===null?"–":v}</td>`).join("")}<td><b>${s}</b></td></tr>`).join("")}</table></div>`;
+ else h+=`<div class="empty">${g.st==="pre"?"The box score appears here once the game starts.":"No box score yet. Only the final score was reported."}</div>`;
+ h+=statsHtml(g);sheet(h+`<button class="btn">${g.st==="live"?"Watch live":"Watch"}</button>${canEdit(g)?`<button class="btn alt" data-edit="${g.id}">Edit game</button>`:""}<button class="btn alt" data-close>Close</button>`)}
+let SUBS=[];
+let cur=null;
+const saveS=()=>{try{localStorage.setItem("xs-subs",JSON.stringify(SUBS))}catch(e){}};
+const gk=s=>s.sp+"|"+s.d+"|"+[s.a,s.b].sort().join("|");
+const sc=(s,t)=>t===s.a?s.as:s.bs;
+const toGame=s=>({id:s.id,sp:s.sp,d:s.d,st:"final",time:"Final",a:s.a,b:s.b,as:s.as,bs:s.bs,lg:s.sp+" · Community reported",vf:s.how});
+const AG=()=>G.concat(SUBS.filter(s=>s.status==="verified").map(toGame));
+const STATS={Football:["Pass yds","Rush yds","Turnovers"],Basketball:["Rebounds","Assists","Turnovers"],Volleyball:["Kills","Aces","Blocks"],Baseball:["Hits","Runs","Errors"],Soccer:["Shots","Corners","Fouls"]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const canEdit=g=>cur&&G.includes(g)&&(cur.role==="admin"||g.a===cur.school||g.b===cur.school);
+const statsHtml=g=>{const L=STATS[g.sp]||[];let h="";
+ if(g.stats&&[...g.stats.a,...g.stats.b].some(x=>x!=null))h+=`<h3 class="an">Team stats</h3><div class="scroll"><table><tr><th></th><th>${T[g.a][0]}</th><th>${T[g.b][0]}</th></tr>${L.map((l,i)=>`<tr><td>${l}</td><td>${g.stats.a[i]??"–"}</td><td>${g.stats.b[i]??"–"}</td></tr>`).join("")}</table></div>`;
+ if(g.top)h+=`<p class="note" style="margin-top:12px"><b>Top performer:</b> ${esc(g.top)}</p>`;
+ if(g.by)h+=`<p class="note">Updated by ${esc(g.by)}</p>`;return h};
+function editForm(g){const L=STATS[g.sp]||[],n=(id,v)=>`<input id="${id}" type="number" min="0" inputmode="numeric" value="${v??""}">`;
+ return `<h2 class="an" style="margin:0 0 4px">Edit game</h2><p class="note">${g.a} vs ${g.b}. Every change is logged with your name.</p><div class="err" id="ferr" role="alert"></div>
+ <div class="two"><label>Status<select id="e-st"><option value="pre">Upcoming</option><option value="live">Live</option><option value="final">Final</option></select></label><label>Clock or time<input id="e-t" value="${esc(g.time)}"></label></div>
+ <div class="two"><label>${g.a} score${n("e-as",g.as)}</label><label>${g.b} score${n("e-bs",g.bs)}</label></div>
+ <h3 class="an">Team stats</h3>${L.map((l,i)=>`<div class="two"><label>${l} (${T[g.a][0]})${n("e-a"+i,g.stats?.a[i])}</label><label>${l} (${T[g.b][0]})${n("e-b"+i,g.stats?.b[i])}</label></div>`).join("")}
+ <label>Top performer<input id="e-top" value="${esc(g.top||"")}"></label>
+ <button class="btn" data-save="${g.id}">Save changes</button><button class="btn alt" data-close>Cancel</button>`}
+let SB=null;
+function signIn(){return `<h2 class="an" style="margin:0 0 4px">Scorekeeper sign-in</h2><p class="note">Anyone can view scores and stats. Only approved scorekeepers can change them. Enter your email and we'll send a sign-in link.</p><div class="err" id="ferr" role="alert"></div><label>Email<input id="s-e" type="email" autocomplete="email"></label><button class="btn" data-magic>Email me a sign-in link</button><button class="btn alt" data-close>Close</button>`}
+function reqForm(){return `<h3 class="an">Request scorekeeper access</h3><div class="err" id="ferr" role="alert"></div><div class="two"><label>Your name<input id="r-n" autocomplete="name"></label><label>Role<select id="r-t"><option>Head coach</option><option>Athletic director</option><option>Volunteer scorekeeper</option></select></label></div><label>School<select id="r-s">${Object.keys(T).sort().map(x=>`<option>${x}</option>`).join("")}</select></label><button class="btn" data-req>Request access</button>`}
+function account(){const u=cur,a=u.role==="admin",sk=u.role==="scorekeeper";
+ const b=a?"Admin. You can edit any game and manage scorekeepers.":sk?`Scorekeeper for ${esc(u.school)}. You can edit games that involve ${esc(u.school)}.`:"You're signed in as a viewer. Ask an admin for scorekeeper access below.";
+ return `<h2 class="an" style="margin:0 0 4px">${esc(u.name)}</h2><p class="note">${b}</p>${a?`<button class="btn" data-adm>Admin panel</button>`:""}${u.role==="viewer"?reqForm():""}<button class="btn alt" data-logout>Sign out</button><button class="btn alt" data-close>Close</button>`}
+async function adminLoad(){const[r,u,l]=await Promise.all([SB.from("access_requests").select("*").eq("status","pending").order("created_at"),SB.from("profiles").select("*").eq("role","scorekeeper"),SB.from("change_log").select("*").order("created_at",{ascending:false}).limit(30)]);
+ const em=t=>`<div class="empty" style="padding:14px">${t}</div>`;
+ return `<h2 class="an" style="margin:0 0 4px">Admin</h2><h3 class="an">Access requests</h3>${(r.data||[]).map(x=>`<div class="qi"><b>${esc(x.name)}</b> · ${esc(x.school)}<br><small>${esc(x.title||"")}</small><div class="two"><button class="fbtn" data-appr="${x.id}">Approve</button><button class="fbtn" data-deny="${x.id}">Deny</button></div></div>`).join("")||em("No requests waiting.")}<h3 class="an">Scorekeepers</h3>${(u.data||[]).map(x=>`<div class="qi"><b>${esc(x.name||x.email)}</b> · ${esc(x.school||"")}<div class="two"><button class="fbtn" data-rm="${x.id}">Remove access</button></div></div>`).join("")||em("No scorekeepers yet.")}<h3 class="an">Change history</h3>${(l.data||[]).map(x=>`<div class="qi"><small>${new Date(x.created_at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})} · ${esc(x.who||"System")}</small><div>${esc(x.summary)}</div></div>`).join("")||em("No changes yet.")}<button class="btn alt" data-back>Back</button><button class="btn alt" data-close>Close</button>`}
+async function loadData(){
+ const[t,g]=await Promise.all([SB.from("teams").select("*"),SB.from("games").select("*").order("id")]);
+ if(t.error||g.error){$("#main").innerHTML=`<div class="empty">Couldn't load data. Check your Supabase URL, key and setup.</div>`;return}
+ Object.keys(T).forEach(k=>delete T[k]);t.data.forEach(r=>T[r.name]=[r.abbr,r.color,r.class,r.city]);
+ const today=new Date();today.setHours(0,0,0,0);G.length=0;
+ g.data.forEach(r=>G.push({id:r.id,sp:r.sport,d:Math.round((new Date(r.game_date+"T00:00:00")-today)/864e5),st:r.status,time:r.clock||(r.status==="final"?"Final":""),a:r.team_a,b:r.team_b,as:r.score_a,bs:r.score_b,box:r.box||undefined,lg:r.league_label||r.sport,stats:r.stats||undefined,top:r.top_performer,by:r.updated_by}));
+ if(!(tab==="watch"&&wmode==="clips"))render()}
+async function loadMe(){
+ const{data:{session}}=await SB.auth.getSession();
+ if(!session){cur=null;render();return}
+ const{data}=await SB.from("profiles").select("*").eq("id",session.user.id).single();
+ const em=session.user.email;cur=data?{id:data.id,name:data.name||em,role:data.role,school:data.school}:{id:session.user.id,name:em,role:"viewer"};render()}
+async function init(){
+ if(!SUPABASE_URL||!SUPABASE_ANON_KEY){$("#main").innerHTML=`<div class="empty">Add your Supabase URL and public key at the top of this file's script. See SETUP.md.</div>`;return}
+ $("#main").innerHTML=`<div class="empty">Loading...</div>`;
+ SB=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ SB.auth.onAuthStateChange(()=>{setTimeout(loadMe,0)});
+ await loadData();await loadMe();
+ SB.channel("games-live").on("postgres_changes",{event:"*",schema:"public",table:"games"},()=>loadData()).subscribe()}
+function search(q=""){q=q.toLowerCase();
+ const r=Object.keys(T).filter(n=>n.toLowerCase().includes(q));
+ return `<input id="q" placeholder="Search Texas teams" value="${q}" autocomplete="off"><div id="res">${r.map(n=>`<div class="trow" style="padding-left:0;padding-right:0">${lg(n)}<span class="n">${n}<small>${T[n][3]} · ${T[n][2]}</small></span><button class="fbtn" data-fav="${n}" data-keep aria-pressed="${favs.has(n)}">${favs.has(n)?"Following":"Follow"}</button></div>`).join("")||`<div class="empty">No teams match. Check the spelling or try the city.</div>`}</div><button class="btn alt" data-close>Close</button>`}
+const close=()=>$("#sheet").classList.remove("on");
+document.addEventListener("click",async e=>{
+ const c=e.target.closest("[data-sp],[data-day],[data-tab],[data-g],[data-fav],[data-close],[data-wm],[data-like],[data-cf],[data-cm],[data-clip],[data-submit],[data-queue],[data-mod],[data-again],#sub,#acct,[data-login],[data-logout],[data-back],[data-adm],[data-req],[data-appr],[data-deny],[data-rm],[data-edit],[data-save],#srch");
+ if(e.target===$("#sheet")||(c&&c.hasAttribute("data-close")))return close();
+ if(!c)return;const d=c.dataset;
+ if(c.id==="srch")return sheet(search());
+ if(c.id==="acct")return sheet(cur?account():signIn());
+ if(c.hasAttribute("data-magic")){const em=$("#s-e").value.trim();if(!em){$("#ferr").textContent="Enter your email.";return}
+  const{error}=await SB.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href.split("#")[0]}});
+  if(error){$("#ferr").textContent=error.message;return}
+  return sheet(`<h2 class="an" style="margin:0 0 8px">Check your email</h2><p>We sent a sign-in link to ${esc(em)}. Open it on this device.</p><button class="btn alt" data-close>Close</button>`)}
+ if(c.hasAttribute("data-logout")){await SB.auth.signOut();cur=null;render();return close()}
+ if(c.hasAttribute("data-back"))return sheet(account());
+ if(c.hasAttribute("data-adm"))return sheet(await adminLoad());
+ if(c.hasAttribute("data-req")){const nm=$("#r-n").value.trim();if(!nm){$("#ferr").textContent="Add your name.";return}
+  const{error}=await SB.from("access_requests").insert({user_id:cur.id,name:nm,title:$("#r-t").value,school:$("#r-s").value});
+  if(error){$("#ferr").textContent=error.code==="23505"?"You already have a request waiting.":error.message;return}
+  return sheet(`<h2 class="an" style="margin:0 0 8px">Request sent</h2><p>An admin will review it. You can't edit anything until you're approved.</p><button class="btn alt" data-close>Close</button>`)}
+ if(d.appr||d.deny||d.rm){const{error}=d.rm?await SB.rpc("revoke_scorekeeper",{target:d.rm}):await SB.rpc(d.appr?"approve_request":"deny_request",{req_id:+(d.appr||d.deny)});
+  $("#panel").innerHTML=(error?`<div class="err">${esc(error.message)}</div>`:"")+await adminLoad();return}
+ if(d.edit){const g=G.find(x=>x.id==d.edit);if(cur&&canEdit(g)){sheet(editForm(g));$("#e-st").value=g.st}return}
+ if(d.save){const g=G.find(x=>x.id==d.save);if(!cur||!canEdit(g))return;const v=i=>$("#"+i).value.trim(),as=parseInt(v("e-as"),10),bs=parseInt(v("e-bs"),10),st=v("e-st");
+  if(st!=="pre"&&(!(as>=0)||!(bs>=0))){$("#ferr").textContent="Enter a score for both teams.";return}
+  const L=STATS[g.sp]||[],rd=p=>L.map((_,i)=>{const x=parseInt(v(p+i),10);return x>=0?x:null});
+  const{data,error}=await SB.from("games").update({status:st,clock:v("e-t")||null,score_a:as>=0?as:0,score_b:bs>=0?bs:0,stats:{a:rd("e-a"),b:rd("e-b")},top_performer:v("e-top")||null}).eq("id",g.id).select();
+  if(error||!data.length){$("#ferr").textContent=error?error.message:"You don't have permission to edit this game.";return}
+  await loadData();return game(g.id)}
+ if(d.wm){wmode=d.wm;render();return}
+ if(d.like){const id=+d.like,cl=CL.find(x=>x.id===id);liked.has(id)?liked.delete(id):liked.add(id);c.setAttribute("aria-pressed",liked.has(id));c.querySelector("b").textContent=fmt(cl.l+(liked.has(id)?1:0));return}
+ if(d.cf){favs.has(d.cf)?favs.delete(d.cf):favs.add(d.cf);save();c.setAttribute("aria-pressed",favs.has(d.cf));c.textContent=favs.has(d.cf)?"Following":"Follow";return}
+ if(d.cm){return sheet(`<h2 class="an" style="margin:0 0 12px">Comments</h2>${[["Friday Night Fan","That return was unreal."],["Coach T","Kids played their hearts out."],["Mia","Watched this ten times already."]].map(x=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><b>${x[0]}</b><div>${x[1]}</div></div>`).join("")}<button class="btn alt" data-close>Close</button>`)}
+ if(d.clip!==undefined){c.classList.toggle("paused");return}
+ if(d.g)return game(+d.g);
+ if(d.fav){favs.has(d.fav)?favs.delete(d.fav):favs.add(d.fav);save();
+  if(c.hasAttribute("data-keep")){const v=$("#q").value;$("#panel").innerHTML=search(v);$("#q").focus();return}}
+ else if(d.sp)sport=d.sp;else if(d.day!==undefined)day=+d.day;else if(d.tab){tab=d.tab;close();scrollTo(0,0)}
+ render()});
+document.addEventListener("input",e=>{if(e.target.id==="q"){const p=$("#panel");p.innerHTML=search(e.target.value);const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+init();
+</script>
 </body>
 </html>
+
+
+
