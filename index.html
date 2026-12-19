@@ -144,7 +144,7 @@ function teams(){
  return `<h2 class="an">District 11 · 6A</h2><div class="tab-st scroll"><table><tr><th>TEAM</th><th>DIST</th><th>ALL</th></tr>${DIST.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table></div>
  <h2 class="an">All teams</h2>${Object.keys(T).map(n=>`<div class="trow">${lg(n)}<span class="n">${n}<small>${T[n][3]} · ${T[n][2]}</small></span><button class="fbtn" data-fav="${n}" aria-pressed="${favs.has(n)}">${favs.has(n)?"Following":"Follow"}</button></div>`).join("")}`}
 function render(){const ac=$("#acct");if(ac)ac.style.color=cur?"var(--acc)":"";
- $("#main").innerHTML={home,scores,watch,stories,teams}[tab]();
+ $("#main").innerHTML=loadErr?`<div class="empty">Could not load data from Supabase.<br><br><b>${esc(loadErr)}</b><br><br>Check the URL and key at the top of the script, and that schema.sql ran.</div>`:{home,scores,watch,stories,teams}[tab]();
  const ic={home:"M12 3 3 11h2v9h5v-6h4v6h5v-9h2z",scores:"M3 5h18v14H3zm4 4v6h2V9zm4 2v4h2v-4zm4-3v7h2V8z",watch:"M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm6 4v6l5-3z",stories:"M4 4h16v16H4zm3 3v3h10V7zm0 5v2h10v-2zm0 4v1h6v-1z",teams:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"};
  const lb={home:"Home",scores:"Scores",watch:"Watch",stories:"Stories",teams:"Teams"};
  $("#nav").innerHTML=Object.keys(lb).map(k=>`<button data-tab="${k}" ${k==="watch"?'class="mid"':""} ${tab===k?'aria-current="page"':""}>${k==="watch"?"<span>":""}<svg viewBox="0 0 24 24"><path d="${ic[k]}"/></svg>${k==="watch"?"</span>":""}${lb[k]}</button>`).join("")}
@@ -176,7 +176,7 @@ function editForm(g){const L=STATS[g.sp]||[],n=(id,v)=>`<input id="${id}" type="
  <h3 class="an">Team stats</h3>${L.map((l,i)=>`<div class="two"><label>${l} (${T[g.a][0]})${n("e-a"+i,g.stats?.a[i])}</label><label>${l} (${T[g.b][0]})${n("e-b"+i,g.stats?.b[i])}</label></div>`).join("")}
  <label>Top performer<input id="e-top" value="${esc(g.top||"")}"></label>
  <button class="btn" data-save="${g.id}">Save changes</button><button class="btn alt" data-close>Cancel</button>`}
-let SB=null;
+let SB=null,loadErr="";
 function signIn(){return `<h2 class="an" style="margin:0 0 4px">Scorekeeper sign-in</h2><p class="note">Anyone can view scores and stats. Only approved scorekeepers can change them. Enter your email and we'll send a sign-in link.</p><div class="err" id="ferr" role="alert"></div><label>Email<input id="s-e" type="email" autocomplete="email"></label><button class="btn" data-magic>Email me a sign-in link</button><button class="btn alt" data-close>Close</button>`}
 function reqForm(){return `<h3 class="an">Request scorekeeper access</h3><div class="err" id="ferr" role="alert"></div><div class="two"><label>Your name<input id="r-n" autocomplete="name"></label><label>Role<select id="r-t"><option>Head coach</option><option>Athletic director</option><option>Volunteer scorekeeper</option></select></label></div><label>School<select id="r-s">${Object.keys(T).sort().map(x=>`<option>${x}</option>`).join("")}</select></label><button class="btn" data-req>Request access</button>`}
 function account(){const u=cur,a=u.role==="admin",sk=u.role==="scorekeeper";
@@ -187,7 +187,8 @@ async function adminLoad(){const[r,u,l]=await Promise.all([SB.from("access_reque
  return `<h2 class="an" style="margin:0 0 4px">Admin</h2><h3 class="an">Access requests</h3>${(r.data||[]).map(x=>`<div class="qi"><b>${esc(x.name)}</b> · ${esc(x.school)}<br><small>${esc(x.title||"")}</small><div class="two"><button class="fbtn" data-appr="${x.id}">Approve</button><button class="fbtn" data-deny="${x.id}">Deny</button></div></div>`).join("")||em("No requests waiting.")}<h3 class="an">Scorekeepers</h3>${(u.data||[]).map(x=>`<div class="qi"><b>${esc(x.name||x.email)}</b> · ${esc(x.school||"")}<div class="two"><button class="fbtn" data-rm="${x.id}">Remove access</button></div></div>`).join("")||em("No scorekeepers yet.")}<h3 class="an">Change history</h3>${(l.data||[]).map(x=>`<div class="qi"><small>${new Date(x.created_at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})} · ${esc(x.who||"System")}</small><div>${esc(x.summary)}</div></div>`).join("")||em("No changes yet.")}<button class="btn alt" data-back>Back</button><button class="btn alt" data-close>Close</button>`}
 async function loadData(){
  const[t,g]=await Promise.all([SB.from("teams").select("*"),SB.from("games").select("*").order("id")]);
- if(t.error||g.error){$("#main").innerHTML=`<div class="empty">Couldn't load data. Check your Supabase URL, key and setup.</div>`;return}
+ if(t.error||g.error){loadErr=(t.error||g.error).message||"Unknown error";render();return}
+ loadErr="";
  Object.keys(T).forEach(k=>delete T[k]);t.data.forEach(r=>T[r.name]=[r.abbr,r.color,r.class,r.city]);
  const today=new Date();today.setHours(0,0,0,0);G.length=0;
  g.data.forEach(r=>G.push({id:r.id,sp:r.sport,d:Math.round((new Date(r.game_date+"T00:00:00")-today)/864e5),st:r.status,time:r.clock||(r.status==="final"?"Final":""),a:r.team_a,b:r.team_b,as:r.score_a,bs:r.score_b,box:r.box||undefined,lg:r.league_label||r.sport,stats:r.stats||undefined,top:r.top_performer,by:r.updated_by}));
@@ -200,10 +201,11 @@ async function loadMe(){
 async function init(){
  if(!SUPABASE_URL||!SUPABASE_ANON_KEY){$("#main").innerHTML=`<div class="empty">Add your Supabase URL and public key at the top of this file's script. See SETUP.md.</div>`;return}
  $("#main").innerHTML=`<div class="empty">Loading...</div>`;
- SB=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ try{SB=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
  SB.auth.onAuthStateChange(()=>{setTimeout(loadMe,0)});
  await loadData();await loadMe();
  SB.channel("games-live").on("postgres_changes",{event:"*",schema:"public",table:"games"},()=>loadData()).subscribe()}
+ catch(e){loadErr=e.message||String(e);render()}}
 function search(q=""){q=q.toLowerCase();
  const r=Object.keys(T).filter(n=>n.toLowerCase().includes(q));
  return `<input id="q" placeholder="Search Texas teams" value="${q}" autocomplete="off"><div id="res">${r.map(n=>`<div class="trow" style="padding-left:0;padding-right:0">${lg(n)}<span class="n">${n}<small>${T[n][3]} · ${T[n][2]}</small></span><button class="fbtn" data-fav="${n}" data-keep aria-pressed="${favs.has(n)}">${favs.has(n)?"Following":"Follow"}</button></div>`).join("")||`<div class="empty">No teams match. Check the spelling or try the city.</div>`}</div><button class="btn alt" data-close>Close</button>`}
@@ -250,6 +252,3 @@ init();
 </script>
 </body>
 </html>
-
-
-
